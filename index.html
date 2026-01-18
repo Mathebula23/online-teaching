@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Online Learning</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+  --bg:#f2f2f2;
+  --white:#fff;
+  --gray:#e0e0e0;
+  --dark:#222;
+  --accent:#999;
+  --radius:18px;
+  --transition:0.3s ease;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+  background:var(--bg);
+  color:var(--dark);
+}
+
+/* ================= HEADER ================= */
+header{
+  background:#fff;
+  border-bottom:1px solid #ccc;
+  padding:14px 24px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.logo{
+  background:#ddd;
+  padding:6px 14px;
+  font-weight:bold;
+  border-radius:4px;
+}
+
+.nav{
+  display:flex;
+  gap:30px;
+  align-items:center;
+}
+
+.nav span{
+  cursor:pointer;
+}
+
+.menu-btn{
+  font-size:22px;
+  cursor:pointer;
+  display:none;
+}
+
+/* ================= MOBILE MENU ================= */
+.mobile-menu{
+  position:fixed;
+  top:0;
+  right:-260px;
+  width:240px;
+  height:100vh;
+  background:#111;
+  color:#fff;
+  padding:30px;
+  transition:var(--transition);
+  z-index:999;
+}
+
+.mobile-menu.active{
+  right:0;
+}
+
+.mobile-menu a{
+  display:block;
+  margin-bottom:18px;
+  color:#fff;
+  text-decoration:none;
+  font-size:16px;
+}
+
+.close{
+  font-size:22px;
+  margin-bottom:30px;
+  cursor:pointer;
+}
+
+/* ================= MAIN ================= */
+main{
+  max-width:1100px;
+  margin:40px auto;
+  padding:0 20px;
+}
+
+/* ================= HERO ================= */
+.hero{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:40px;
+  align-items:center;
+}
+
+.hero h1{
+  font-size:28px;
+  margin-bottom:12px;
+}
+
+.hero p{
+  font-size:15px;
+  opacity:0.85;
+}
+
+.hero-img{
+  height:240px;
+  border-radius:var(--radius);
+  background-image:url('https://images.unsplash.com/photo-1529070538774-1843cb3265df');
+  background-size:cover;
+  background-position:center;
+  transition:var(--transition);
+}
+
+.hero-img:hover{
+  transform:scale(1.04);
+}
+
+/* ================= LEARNING ================= */
+.learning{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:40px;
+  margin-top:60px;
+  align-items:center;
+}
+
+.card-img{
+  height:220px;
+  border-radius:var(--radius);
+  background-image:url('https://images.unsplash.com/photo-1588072432836-e10032774350');
+  background-size:cover;
+  background-position:center;
+}
+
+.methods{
+  text-align:left;
+}
+
+.methods h2{
+  margin-bottom:12px;
+}
+
+.methods p{
+  margin-bottom:6px;
+}
+
+/* ================= SUBJECTS ================= */
+.subjects{
+  background:#999;
+  padding:40px;
+  margin-top:40px;
+  color:#fff;
+  border-radius:var(--radius);
+  text-align:center;
+}
+
+/* ================= NEWS ================= */
+.news{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:40px;
+  margin-top:60px;
+}
+
+.news-list li{
+  margin-bottom:12px;
+  font-size:14px;
+}
+
+.news-img{
+  height:200px;
+  border-radius:var(--radius);
+  background-image:url('https://images.unsplash.com/photo-1584438784894-089d6a62b8fa');
+  background-size:cover;
+  background-position:center;
+}
+
+/* ================= LOGIN ================= */
+.login{
+  margin-top:60px;
+  text-align:center;
+}
+
+.login form{
+  max-width:360px;
+  margin:20px auto;
+  background:#fff;
+  padding:30px;
+  border-radius:var(--radius);
+}
+
+.login input{
+  width:100%;
+  padding:10px;
+  margin-bottom:14px;
+  border:1px solid #ccc;
+}
+
+.login button{
+  padding:8px 20px;
+  border:none;
+  background:#ccc;
+  cursor:pointer;
+  margin:5px;
+}
+
+/* ================= CONTACT ================= */
+.contact{
+  margin-top:60px;
+  font-size:14px;
+}
+
+/* ================= FOOTER ================= */
+footer{
+  margin-top:80px;
+  background:#ddd;
+  padding:30px;
+  text-align:center;
+  font-size:14px;
+}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width:768px){
+  .nav{display:none;}
+  .menu-btn{display:block;}
+
+  .hero,
+  .learning,
+  .news{
+    grid-template-columns:1fr;
+    text-align:center;
+  }
+
+  .methods{
+    text-align:center;
+  }
+}
+
+@media(max-width:480px){
+  .hero h1{
+    font-size:22px;
+  }
+
+  .subjects{
+    padding:24px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="menu">
+  <div class="close" onclick="toggleMenu()">✕</div>
+  <a href="#">Home</a>
+  <a href="#">News</a>
+  <a href="#">Sports</a>
+  <a href="#">Worklife</a>
+  <a href="#">Sign In</a>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">Logo</div>
+  <div class="nav">
+    <span>Signin</span>
+    <span>Home</span>
+    <span>News</span>
+    <span>Sports</span>
+    <span>Worklife</span>
+  </div>
+  <div class="menu-btn" onclick="toggleMenu()">☰</div>
+</header>
+
+<!-- MAIN -->
+<main>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div>
+      <h1>Best Online Learning</h1>
+      <p>
+        learning made easy with online learning,
+        where you get materials for free
+      </p>
+    </div>
+    <div class="hero-img"></div>
+  </section>
+
+  <!-- METHODS -->
+  <section class="learning">
+    <div class="card-img"></div>
+    <div class="methods">
+      <h2>Methods Of Learning</h2>
+      <p>• Group Learning</p>
+      <p>• One On One</p>
+    </div>
+  </section>
+
+  <!-- SUBJECTS -->
+  <section class="subjects">
+    <h2>Subjects</h2>
+  </section>
+
+  <!-- NEWS -->
+  <section class="news">
+    <ul class="news-list">
+      <li>Latest updates on coronavirus</li>
+      <li>Latest updates on sports</li>
+      <li>Latest updates on business</li>
+      <li>Latest updates on economy</li>
+      <li>Future for children in Gaza very bleak as education crisis unfolds</li>
+      <button style="margin-top:10px;">More</button>
+    </ul>
+    <div class="news-img"></div>
+  </section>
+
+  <!-- LOGIN -->
+  <section class="login">
+    <h3>Sign in with your email address</h3>
+    <form>
+      <input type="email" placeholder="Email">
+      <input type="password" placeholder="Password">
+      <button type="submit">Login</button>
+      <button type="button">Sign Up</button>
+    </form>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact">
+    <p><strong>Contact Info</strong></p>
+    <p>073 875 7660</p>
+    <p>rminventory.co.za</p>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  Copyright
+</footer>
+
+<script>
+function toggleMenu(){
+  document.getElementById('menu').classList.toggle('active');
+}
+</script>
+
+</body>
+</html>
